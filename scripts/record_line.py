@@ -6,6 +6,9 @@
 """
 from __future__ import annotations
 
+import console_utf8
+console_utf8.setup()
+
 import argparse
 import json
 import os

@@ -17,6 +17,12 @@ import re
 import threading
 import time
 
+try:
+    import console_utf8 as _console
+    _console.setup()
+except Exception:
+    pass
+
 import tkinter as tk
 from tkinter import messagebox, ttk
 

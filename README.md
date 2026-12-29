@@ -31,6 +31,8 @@
 
 前提：Windows 10/11，装好 [Python 3.9+](https://www.python.org/downloads/)（安装时勾选 **Add Python to PATH**）。
 
+> 已在英文版 Windows（cp1252 控制台）下验证不报错；脚本会自动把输出流设为 UTF-8。
+
 1. 双击 **`安装依赖.bat`**（自动安装 `pyserial`、`pillow`）
 2. 双击 **`启动.bat`**（打开图形界面，无黑框）
 3. 界面里选串口（一般自动识别 `COMx`）→ 点 **连接**

@@ -10,6 +10,9 @@
 
 from __future__ import annotations
 
+import console_utf8
+console_utf8.setup()
+
 import argparse
 import sys
 from dataclasses import dataclass, field

@@ -1,0 +1,18 @@
+{
+  "name": "稿纸 15 行（常用）",
+  "rows": 15,
+  "row_pitch_mm": 14.0,
+  "line_x_start": -230.0,
+  "line_y_start": -251.0,
+  "line_length_mm": 156.0,
+  "char_h_mm": 6.0,
+  "char_w_mm": 6.0,
+  "chars_per_line": 26,
+  "text_above_line": true,
+  "z_up": 0.0,
+  "z_down": 10.0,
+  "z_feed": 1200,
+  "draw_feed": 1500,
+  "travel_feed": 3000,
+  "_source": "用户实机三点：第1行起点(-230,-251)，第2行起点(-230,-237)，第1行终点(-74,-251)；照片确认15行"
+}

@@ -1,0 +1,40 @@
+name: Windows Smoke Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile all scripts (语法检查)
+        run: |
+          python -m py_compile scripts/writer.py
+          python -m py_compile scripts/text2gcode.py
+          python -m py_compile scripts/article2gcode.py
+          python -m py_compile scripts/writer_gui.py
+          python -m py_compile scripts/record_line.py
+
+      - name: Generate a sample G-code (无硬件也能跑通排版)
+        run: |
+          python scripts/article2gcode.py "床前明月光" out.gcode --png out.png
+          if (!(Test-Path out.gcode)) { throw "out.gcode 未生成" }
+          Write-Output "G-code 生成成功"
+
+      - name: Import GUI module (不弹窗，仅验证可导入)
+        run: |
+          python -c "import sys; sys.path.insert(0,'scripts'); import writer_gui; print('writer_gui import OK')"
